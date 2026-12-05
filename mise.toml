@@ -1,0 +1,8 @@
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+"github:hmans/beans" = "0.4.2"
+hk = "2.12.0"
+java = "17"
+pkl = "0.33.0"
