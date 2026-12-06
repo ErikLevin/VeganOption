@@ -3,8 +3,9 @@
 title: Re-implement data generation on Fabric
 status: todo
 type: task
+priority: low
 created_at: 2026-12-06T03:22:09Z
-updated_at: 2026-12-06T03:22:09Z
+updated_at: 2026-12-06T04:05:25Z
 ---
 
 The NeoForge datagen suite was removed during the Fabric port (bean aj8k). Re-implement it with the Fabric Data Generation API (fabric-data-generation-api-v1):
