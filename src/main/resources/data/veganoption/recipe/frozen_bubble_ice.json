@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "i": "minecraft:ice",
+    "s": "veganoption:soap_solution"
+  },
+  "pattern": [
+    "iii",
+    "isi",
+    "iii"
+  ],
+  "result": {
+    "id": "veganoption:frozen_bubble"
+  }
+}

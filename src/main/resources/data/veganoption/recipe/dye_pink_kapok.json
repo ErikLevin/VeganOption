@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#forge:dyes/pink",
+    [
+      "veganoption:white_kapok",
+      "veganoption:orange_kapok",
+      "veganoption:magenta_kapok",
+      "veganoption:light_blue_kapok",
+      "veganoption:yellow_kapok",
+      "veganoption:lime_kapok",
+      "veganoption:gray_kapok",
+      "veganoption:light_gray_kapok",
+      "veganoption:cyan_kapok",
+      "veganoption:purple_kapok",
+      "veganoption:blue_kapok",
+      "veganoption:brown_kapok",
+      "veganoption:green_kapok",
+      "veganoption:red_kapok",
+      "veganoption:black_kapok"
+    ]
+  ],
+  "result": {
+    "id": "veganoption:pink_kapok"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "~": "veganoption:kapok_tuft"
+  },
+  "pattern": [
+    "~~",
+    "~~"
+  ],
+  "result": {
+    "id": "veganoption:white_kapok"
+  }
+}

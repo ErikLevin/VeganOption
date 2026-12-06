@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "/": "veganoption:papier_mache",
+    "m": "minecraft:melon"
+  },
+  "pattern": [
+    "///",
+    "/m/",
+    "///"
+  ],
+  "result": {
+    "id": "veganoption:blank_mob_head"
+  }
+}

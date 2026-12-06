@@ -1,0 +1,13 @@
+{
+  "type": "veganoption:crafting_shapeless_matching_tags",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:water_bucket",
+    "#veganoption:plant_milk_sources",
+    "#veganoption:plant_milk_sources",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "veganoption:plant_milk_bucket"
+  }
+}

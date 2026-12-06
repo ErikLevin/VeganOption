@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:diamond",
+    "minecraft:obsidian",
+    "minecraft:obsidian",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "id": "veganoption:encrusted_obsidian",
+    "count": 2
+  }
+}

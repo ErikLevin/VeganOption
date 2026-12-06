@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "veganoption:item/frozen_bubble"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "veganoption:item/frozen_bubble_filled"
+    },
+    "property": "minecraft:damaged"
+  }
+}

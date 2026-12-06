@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "#veganoption:starch",
+  "result": {
+    "id": "veganoption:bioplastic",
+    "count": 2
+  }
+}

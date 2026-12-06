@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "i": "#forge:ingots/iron",
+    "r": "#forge:rods/plastic"
+  },
+  "pattern": [
+    " i ",
+    " rr",
+    "iii"
+  ],
+  "result": {
+    "id": "veganoption:spout"
+  }
+}

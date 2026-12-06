@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "/": "veganoption:jute_stalk"
+  },
+  "pattern": [
+    "///",
+    "///",
+    "///"
+  ],
+  "result": {
+    "id": "veganoption:bundled_jute"
+  }
+}

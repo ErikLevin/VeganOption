@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "minecraft:cauldron",
+    "g": "#forge:glass/colorless"
+  },
+  "pattern": [
+    " g ",
+    "gcg",
+    " g "
+  ],
+  "result": {
+    "id": "veganoption:basin"
+  }
+}

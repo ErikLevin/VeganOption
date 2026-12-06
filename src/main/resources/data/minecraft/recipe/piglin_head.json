@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": "#forge:dyes/pink",
+    "h": "veganoption:blank_mob_head"
+  },
+  "pattern": [
+    "ddd",
+    "dhd",
+    "ddd"
+  ],
+  "result": {
+    "id": "minecraft:piglin_head"
+  }
+}

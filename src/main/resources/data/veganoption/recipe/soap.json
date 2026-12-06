@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "veganoption:lye_water_bucket",
+    "#forge:food/vegetable_oil",
+    "#veganoption:rosin"
+  ],
+  "result": {
+    "id": "veganoption:soap"
+  }
+}

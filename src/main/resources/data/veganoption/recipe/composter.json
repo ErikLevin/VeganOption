@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "/": "#forge:rods/wooden",
+    "c": "minecraft:chest"
+  },
+  "pattern": [
+    "/c/",
+    "/ /",
+    " / "
+  ],
+  "result": {
+    "id": "veganoption:composter"
+  }
+}

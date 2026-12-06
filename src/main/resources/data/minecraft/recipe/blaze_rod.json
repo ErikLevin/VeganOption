@@ -1,0 +1,13 @@
+{
+  "type": "veganoption:crafting_shapeless_damage_item",
+  "category": "misc",
+  "ingredients": [
+    "#forge:rods/plastic",
+    "#veganoption:rosin",
+    "#forge:wax",
+    "minecraft:flint_and_steel"
+  ],
+  "result": {
+    "id": "minecraft:blaze_rod"
+  }
+}

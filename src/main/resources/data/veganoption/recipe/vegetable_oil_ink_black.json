@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#forge:food/vegetable_oil",
+    "#forge:wax",
+    "#veganoption:rosin",
+    "#veganoption:pigments/black"
+  ],
+  "result": {
+    "id": "veganoption:vegetable_oil_ink_black"
+  }
+}

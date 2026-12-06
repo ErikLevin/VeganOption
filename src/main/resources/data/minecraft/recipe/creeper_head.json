@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": "#forge:dyes/lime",
+    "h": "veganoption:blank_mob_head"
+  },
+  "pattern": [
+    "ddd",
+    "dhd",
+    "ddd"
+  ],
+  "result": {
+    "id": "minecraft:creeper_head"
+  }
+}

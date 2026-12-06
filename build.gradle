@@ -3,27 +3,21 @@ plugins {
 	id 'eclipse'
 	id 'idea'
 	id 'maven-publish'
-	id 'net.neoforged.gradle.userdev' version '7.0.97'
-	id 'net.neoforged.gradle.mixin' version '7.0.97'
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-// To use REI or JEI in the dev client, create a local.properties file and specify the recipe_viewer
-// property as either "rei" or "jei". These mods do not really work well installed at the same time. Neither
-// will be used if it is not specified.
-def localProperties = new Properties()
-localProperties.load(new FileInputStream(rootProject.file("local.properties")))
-
-def stdout = new ByteArrayOutputStream()
-exec {
+def commit = providers.exec {
 	commandLine 'git', 'rev-parse', '--short', 'HEAD'
-	standardOutput = stdout
-}
-def commit = stdout.toString().replace("\n", "").replace("\r", "").trim()
+}.standardOutput.asText.get().trim()
 
 version = project.hasProperty("dev") ? commit : mod_version
+group = 'squeek.veganoption'
+
+base {
+	archivesName = project.projectDir.name + "-mc${minecraft_version}"
+}
 
 repositories {
-	mavenLocal()
 	maven {
 		// JEI
 		url "https://maven.blamejared.com/"
@@ -33,10 +27,7 @@ repositories {
 		url "https://modmaven.dev"
 	}
 	maven {
-		url "https://cursemaven.com"
-		content {
-			includeGroup "curse.maven"
-		}
+		url "https://maven.shedaniel.me/"
 	}
 	maven {
 		url "https://maven2.bai.lol"
@@ -45,107 +36,59 @@ repositories {
 			includeGroup "mcp.mobius.waila"
 		}
 	}
-	maven {
-		url "https://maven.shedaniel.me/"
-	}
 }
 
-base {
-	archivesName = project.projectDir.name + "-mc${minecraft_version}"
-}
+loom {
+	accessWidenerPath = file("src/main/resources/veganoption.aw")
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-runs {
-	configureEach {
-		systemProperty 'forge.logging.markers', 'REGISTRIES'
-		systemProperty 'forge.logging.console.level', 'debug'
-
-		modSource project.sourceSets.main
-	}
-
-	client {
-		systemProperty 'forge.enabledGameTestNamespaces', 'veganoption'
-	}
-
-	server {
-		systemProperty 'forge.enabledGameTestNamespaces', 'veganoption'
-		programArgument '--nogui'
-	}
-
-	gameTestServer {
-		systemProperty 'forge.enabledGameTestNamespaces', 'veganoption'
-	}
-
-	data {
-		programArguments.addAll '--mod', 'veganoption', '--all', '--output', file('generated/resources/').getAbsolutePath(),
-				'--existing', file('resources/').getAbsolutePath()
-	}
-}
-
-minecraft.accessTransformers.file rootProject.file('resources/META-INF/accesstransformer.cfg')
-
-sourceSets.main.java.srcDirs += 'java'
-sourceSets.main.java.srcDirs += 'apis'
-sourceSets.main.resources.srcDirs += 'resources'
-sourceSets.main.resources.srcDirs += 'generated/resources'
-sourceSets.test.java.srcDirs += 'tests'
- 
-dependencies {
-	implementation "net.neoforged:neoforge:${neoforge_version}"
-	implementation "curse.maven:jade-324717:${jade_version}"
-	// REI is using an old version of Architectury which had not yet been updated for NeoForge 20.4.70+.
-	compileOnly "dev.architectury:architectury-neoforge:${architectury_version_override}"
-	// We need the default implementations in REI, rather than just the API
-	compileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}") {
-		// Only use our version
-		exclude group: "dev.architectury"
-	}
-
-	if (localProperties['recipe_viewer'] == 'rei') {
-		runtimeOnly "dev.architectury:architectury-neoforge:${architectury_version_override}"
-		runtimeOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}") {
-			exclude group: "dev.architectury"
+	mods {
+		"veganoption" {
+			sourceSet sourceSets.main
 		}
-	} else if (localProperties['recipe_viewer'] == 'jei') {
-		runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-	}
-
-	compileOnly "mcp.mobius.waila:wthit-api:neo-${wthit_version}"
-
-	runtimeOnly "mcp.mobius.waila:wthit:neo-${wthit_version}"
-	runtimeOnly "lol.bai:badpackets:neo-${badpackets_version}"
-
-	compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-	compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-}
-
-subsystems {
-	parchment {
-		minecraftVersion = parchment_mc_version
-		mappingsVersion = parchment_mappings_version
 	}
 }
 
-tasks.withType(ProcessResources).configureEach {
-	var replaceProperties = [
-			minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-			neo_version: neoforge_version, neo_version_range: neoforge_version_range,
-			loader_version_range: loader_version_range,
-			mod_id: "veganoption",
-			mod_name: "The Vegan Option",
-			mod_license: "Public Domain",
-			mod_version: mod_version,
-			mod_authors: "squeek502, SatanicSanta",
-			mod_description: "Adds vegan alternatives for the various animal products used in Minecraft.",
-	]
-	inputs.properties replaceProperties
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-		expand replaceProperties + [project: project]
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
 	options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+	withSourcesJar()
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
 }

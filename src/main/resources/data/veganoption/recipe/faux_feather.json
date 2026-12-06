@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#veganoption:fluffy_material",
+    "#forge:rods/plastic"
+  ],
+  "result": {
+    "id": "veganoption:faux_feather"
+  }
+}
