@@ -1,3 +1,7 @@
 {
-  "values": ["veganoption:composter", "veganoption:bundled_jute", "veganoption:damaged_spruce_log"]
+  "values": [
+    "veganoption:composter",
+    "veganoption:bundled_jute",
+    "veganoption:damaged_spruce_log"
+  ]
 }

@@ -2,9 +2,9 @@
 minimum_release_age = "7d"
 
 [tools]
-"github:hmans/beans" = "0.4.2"
-google-java-format = "2.0.0"
-hk = "2.12.0"
+bun = "latest"
+"github:hmans/beans" = "latest"
+google-java-format = "latest"
+hk = "latest"
 java = "25"
-oxfmt = "0.80.0"
-pkl = "0.33.0"
+pkl = "latest"
