@@ -48,7 +48,7 @@ Development dependencies are handled with `mise` and pre-commit hooks with `hk`.
 | Egg (as a food)                    | No alternative yet ([HarvestCraft](http://www.minecraftforum.net/forums/mapping-and-modding/minecraft-mods/1294413-pams-mods)'s tofu is recommended for this purpose) |
 | Egg (as a baking agent)            | [Potato Starch](#egg-replacers) or [Apple Sauce](#egg-replacers)                                                                                                      |
 | Egg (as an object)                 | [Plastic Egg](#bioplastic)                                                                                                                                            |
-| Gunpowder                          | Charcoal + [Sulfur](#sulfur) + [Saltpeter](#saltpeter)                                                                                                                |
+| Gunpowder                          | Charcoal + Sulfur + [Saltpeter](#saltpeter)                                                                                                                           |
 | Rotten Flesh                       | [Rotten Plants](#composting)                                                                                                                                          |
 | Blaze Rod                          | [Plastic Rod](#bioplastic) + [Rosin](#resin) + [Vegetable Wax](#vegetable-oil) + Flint & Steel                                                                        |
 | Pufferfish                         | [Frozen Bubble](#frozen-bubble)                                                                                                                                       |
@@ -142,10 +142,6 @@ Development dependencies are handled with `mise` and pre-commit hooks with `hk`.
 - ![](resources/assets/veganoption/textures/item/saltpeter.png) Saltpeter occasionally drops when mining Sandstone
 
 > _References: [Sodium nitrate (Chile saltpeter)](http://en.wikipedia.org/wiki/Sodium_nitrate), [Chilean caliche](http://en.wikipedia.org/wiki/Caliche#Chilean_caliche)_
-
-#### Sulfur
-
-- ![](resources/assets/veganoption/textures/item/sulfur.png) Sulfur occasionally drops when mining Netherrack
 
 #### Vegetable Oil Ink
 

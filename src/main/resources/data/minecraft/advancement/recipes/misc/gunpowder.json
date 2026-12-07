@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": ["veganoption:sulfur"]
+            "items": ["#forge:dusts/sulfur"]
           }
         ]
       },
