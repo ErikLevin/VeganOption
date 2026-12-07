@@ -4,6 +4,7 @@
 
   "_comment": "Jute",
   "block.veganoption.bundled_jute": "黄麻捆",
+  "item.veganoption.bundled_jute": "黄麻捆",
   "block.veganoption.bundled_jute.vowiki.usage": "为了提取[[veganoption:jute_fibre]],%1$s首先必须被浸渍(放入水中). [[minecraft:comparator]]的输出取决于当前%1$s的浸渍进度.",
   "item.veganoption.jute_stalk": "黄麻秸秆",
   "item.veganoption.jute_fibre": "黄麻纤维",

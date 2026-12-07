@@ -4,6 +4,7 @@
 
   "_comment": "Jute",
   "block.veganoption.bundled_jute": "Связка джута",
+  "item.veganoption.bundled_jute": "Связка джута",
   "block.veganoption.bundled_jute.vowiki.usage": "Для того, чтобы извлечь [[veganoption:jute_fibre]], %1$s необходимо сначала смочить (погрузить в воду). Выход [[minecraft:comparator]] основан на текущей стадии замочки %1$s.",
   "item.veganoption.jute_stalk": "Джутовый стебель",
   "item.veganoption.jute_fibre": "Джутовое волокно",

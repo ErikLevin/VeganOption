@@ -25,6 +25,7 @@
 
   "_comment": "Jute",
   "block.veganoption.bundled_jute": "Bundled Jute",
+  "item.veganoption.bundled_jute": "Bundled Jute",
   "block.veganoption.bundled_jute.vowiki.usage": "In order to extract the [[veganoption:jute_fibre]], %1$s must be first be retted (submerged in water). [[minecraft:comparator]] output is based on the current retting stage of the %1$s.",
   "item.veganoption.jute_stalk": "Jute Stalk",
   "item.veganoption.jute_fibre": "Jute Fibre",
