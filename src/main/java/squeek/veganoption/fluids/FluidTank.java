@@ -1,130 +1,105 @@
 package squeek.veganoption.fluids;
 
 /**
- * A simple mB-based fluid tank, mirroring the shape of the NeoForge FluidTank
- * this project was originally written against.
+ * A simple mB-based fluid tank, mirroring the shape of the NeoForge FluidTank this project was
+ * originally written against.
  */
-public class FluidTank
-{
-	public enum FluidAction
-	{
-		EXECUTE, SIMULATE;
+public class FluidTank {
+  public enum FluidAction {
+    EXECUTE,
+    SIMULATE;
 
-		public boolean execute()
-		{
-			return this == EXECUTE;
-		}
-	}
+    public boolean execute() {
+      return this == EXECUTE;
+    }
+  }
 
-	protected FluidStack fluid = FluidStack.EMPTY;
-	protected final int capacity;
+  protected FluidStack fluid = FluidStack.EMPTY;
+  protected final int capacity;
 
-	public FluidTank(int capacity)
-	{
-		this.capacity = capacity;
-	}
+  public FluidTank(int capacity) {
+    this.capacity = capacity;
+  }
 
-	public FluidTank(FluidStack fluid, int capacity)
-	{
-		this.fluid = fluid;
-		this.capacity = capacity;
-	}
+  public FluidTank(FluidStack fluid, int capacity) {
+    this.fluid = fluid;
+    this.capacity = capacity;
+  }
 
-	public FluidTank setOnChange(Runnable onChange)
-	{
-		this.onChange = onChange;
-		return this;
-	}
+  public FluidTank setOnChange(Runnable onChange) {
+    this.onChange = onChange;
+    return this;
+  }
 
-	protected Runnable onChange = () -> {};
-	public FluidStack getFluid()
-	{
-		return fluid;
-	}
+  protected Runnable onChange = () -> {};
 
-	public void setFluid(FluidStack fluid)
-	{
-		this.fluid = fluid;
-		onContentsChanged();
-	}
+  public FluidStack getFluid() {
+    return fluid;
+  }
 
-	public int getCapacity()
-	{
-		return capacity;
-	}
+  public void setFluid(FluidStack fluid) {
+    this.fluid = fluid;
+    onContentsChanged();
+  }
 
-	public boolean isEmpty()
-	{
-		return fluid.isEmpty();
-	}
+  public int getCapacity() {
+    return capacity;
+  }
 
-	public boolean isFull()
-	{
-		return !fluid.isEmpty() && fluid.getAmount() >= capacity;
-	}
+  public boolean isEmpty() {
+    return fluid.isEmpty();
+  }
 
-	public int getSpace()
-	{
-		return Math.max(0, capacity - (fluid.isEmpty() ? 0 : fluid.getAmount()));
-	}
+  public boolean isFull() {
+    return !fluid.isEmpty() && fluid.getAmount() >= capacity;
+  }
 
-	public int fill(FluidStack resource, FluidAction action)
-	{
-		if (resource == null || resource.isEmpty())
-			return 0;
+  public int getSpace() {
+    return Math.max(0, capacity - (fluid.isEmpty() ? 0 : fluid.getAmount()));
+  }
 
-		if (!fluid.isEmpty() && !fluid.is(resource.getFluid()))
-			return 0;
+  public int fill(FluidStack resource, FluidAction action) {
+    if (resource == null || resource.isEmpty()) return 0;
 
-		if (!action.execute() && fluid.isEmpty())
-			return Math.min(capacity, resource.getAmount());
+    if (!fluid.isEmpty() && !fluid.is(resource.getFluid())) return 0;
 
-		int amountToFill = Math.min(getSpace(), resource.getAmount());
+    if (!action.execute() && fluid.isEmpty()) return Math.min(capacity, resource.getAmount());
 
-		if (amountToFill <= 0)
-			return 0;
+    int amountToFill = Math.min(getSpace(), resource.getAmount());
 
-		if (action.execute())
-		{
-			if (fluid.isEmpty())
-				fluid = new FluidStack(resource.getFluid(), amountToFill);
-			else
-				fluid.setAmount(fluid.getAmount() + amountToFill);
-			onContentsChanged();
-		}
+    if (amountToFill <= 0) return 0;
 
-		return amountToFill;
-	}
+    if (action.execute()) {
+      if (fluid.isEmpty()) fluid = new FluidStack(resource.getFluid(), amountToFill);
+      else fluid.setAmount(fluid.getAmount() + amountToFill);
+      onContentsChanged();
+    }
 
-	public FluidStack drain(int maxDrain, FluidAction action)
-	{
-		if (fluid.isEmpty() || maxDrain <= 0)
-			return FluidStack.EMPTY;
+    return amountToFill;
+  }
 
-		int amountToDrain = Math.min(maxDrain, fluid.getAmount());
-		FluidStack drained = new FluidStack(fluid.getFluid(), amountToDrain);
+  public FluidStack drain(int maxDrain, FluidAction action) {
+    if (fluid.isEmpty() || maxDrain <= 0) return FluidStack.EMPTY;
 
-		if (action.execute())
-		{
-			fluid.setAmount(fluid.getAmount() - amountToDrain);
-			if (fluid.getAmount() <= 0)
-				fluid = FluidStack.EMPTY;
-			onContentsChanged();
-		}
+    int amountToDrain = Math.min(maxDrain, fluid.getAmount());
+    FluidStack drained = new FluidStack(fluid.getFluid(), amountToDrain);
 
-		return drained;
-	}
+    if (action.execute()) {
+      fluid.setAmount(fluid.getAmount() - amountToDrain);
+      if (fluid.getAmount() <= 0) fluid = FluidStack.EMPTY;
+      onContentsChanged();
+    }
 
-	public FluidStack drain(FluidStack resource, FluidAction action)
-	{
-		if (fluid.isEmpty() || !fluid.is(resource.getFluid()))
-			return FluidStack.EMPTY;
+    return drained;
+  }
 
-		return drain(resource.getAmount(), action);
-	}
+  public FluidStack drain(FluidStack resource, FluidAction action) {
+    if (fluid.isEmpty() || !fluid.is(resource.getFluid())) return FluidStack.EMPTY;
 
-	protected void onContentsChanged()
-	{
-		onChange.run();
-	}
+    return drain(resource.getAmount(), action);
+  }
+
+  protected void onContentsChanged() {
+    onChange.run();
+  }
 }

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:paper"
-            ]
+            "items": ["minecraft:paper"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_paper"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_paper"]],
   "rewards": {
-    "recipes": [
-      "veganoption:papier_mache"
-    ]
+    "recipes": ["veganoption:papier_mache"]
   }
 }

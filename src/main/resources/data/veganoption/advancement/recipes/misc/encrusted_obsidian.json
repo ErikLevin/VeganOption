@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:obsidian"
-            ]
+            "items": ["minecraft:obsidian"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_obsidian"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_obsidian"]],
   "rewards": {
-    "recipes": [
-      "veganoption:encrusted_obsidian"
-    ]
+    "recipes": ["veganoption:encrusted_obsidian"]
   }
 }

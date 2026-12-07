@@ -4,9 +4,7 @@
   "key": {
     "~": "#forge:fibres"
   },
-  "pattern": [
-    "~~"
-  ],
+  "pattern": ["~~"],
   "result": {
     "id": "minecraft:string"
   }

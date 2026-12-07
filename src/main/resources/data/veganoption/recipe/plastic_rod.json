@@ -4,10 +4,7 @@
   "key": {
     "p": "#forge:sheets/plastic"
   },
-  "pattern": [
-    "p",
-    "p"
-  ],
+  "pattern": ["p", "p"],
   "result": {
     "id": "veganoption:plastic_rod",
     "count": 4

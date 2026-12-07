@@ -1,32 +1,23 @@
 {
-	"schemaVersion": 1,
-	"id": "veganoption",
-	"version": "${version}",
-	"name": "The Vegan Option",
-	"description": "Adds vegan alternatives for the various animal products used in Minecraft.",
-	"authors": [
-		"squeek502",
-		"SatanicSanta"
-	],
-	"license": "Public Domain",
-	"icon": "logo.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"squeek.veganoption.VeganOption"
-		],
-		"client": [
-			"squeek.veganoption.VeganOptionClient"
-		]
-	},
-	"mixins": [
-		"mixins.veganoption.json"
-	],
-	"accessWidener": "veganoption.aw",
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": ">=26.2 <27",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "veganoption",
+  "version": "${version}",
+  "name": "The Vegan Option",
+  "description": "Adds vegan alternatives for the various animal products used in Minecraft.",
+  "authors": ["squeek502", "SatanicSanta"],
+  "license": "Public Domain",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["squeek.veganoption.VeganOption"],
+    "client": ["squeek.veganoption.VeganOptionClient"]
+  },
+  "mixins": ["mixins.veganoption.json"],
+  "accessWidener": "veganoption.aw",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.2 <27",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }

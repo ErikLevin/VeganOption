@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:burlap"
-            ]
+            "items": ["veganoption:burlap"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_burlap"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_burlap"]],
   "rewards": {
-    "recipes": [
-      "veganoption:burlap_boots"
-    ]
+    "recipes": ["veganoption:burlap_boots"]
   }
 }

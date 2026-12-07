@@ -1,6 +1,3 @@
 {
-  "values": [
-    "minecraft:honeycomb",
-    "veganoption:vegetable_wax"
-  ]
+  "values": ["minecraft:honeycomb", "veganoption:vegetable_wax"]
 }

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:raw_ender_bucket"
-            ]
+            "items": ["veganoption:raw_ender_bucket"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_raw_ender"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_raw_ender"]],
   "rewards": {
-    "recipes": [
-      "minecraft:ender_pearl"
-    ]
+    "recipes": ["minecraft:ender_pearl"]
   }
 }

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:chest"
-            ]
+            "items": ["minecraft:chest"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_chest"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_chest"]],
   "rewards": {
-    "recipes": [
-      "veganoption:composter"
-    ]
+    "recipes": ["veganoption:composter"]
   }
 }

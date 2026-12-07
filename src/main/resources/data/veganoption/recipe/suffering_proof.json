@@ -5,11 +5,7 @@
     "*": "#forge:nuggets/gold",
     "x": "veganoption:suffering_fragment"
   },
-  "pattern": [
-    "xxx",
-    "x*x",
-    "xxx"
-  ],
+  "pattern": ["xxx", "x*x", "xxx"],
   "result": {
     "id": "veganoption:suffering_proof"
   }

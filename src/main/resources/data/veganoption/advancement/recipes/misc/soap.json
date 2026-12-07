@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:lye_water_bucket"
-            ]
+            "items": ["veganoption:lye_water_bucket"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_lye_water"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_lye_water"]],
   "rewards": {
-    "recipes": [
-      "veganoption:soap"
-    ]
+    "recipes": ["veganoption:soap"]
   }
 }

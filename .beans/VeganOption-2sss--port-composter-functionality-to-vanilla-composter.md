@@ -12,6 +12,7 @@ This mod added a Composter block. Here is the information from the README about 
 
 ```markdown
 #### Composting
+
 - Chest + Sticks crafted together creates a Composter
 - "Green" materials alone in a Composter creates ![](resources/assets/veganoption/textures/item/rotten_plants.png) Rotten Plants (Rotten Flesh alternative)
 - "Green" + "brown" materials together in a Composter creates ![](resources/assets/veganoption/textures/block/compost.png) Compost
@@ -20,7 +21,7 @@ This mod added a Composter block. Here is the information from the README about 
 - In ideal mushroom growing conditions, compost will sometimes sprout mushrooms, including the ![](resources/assets/veganoption/textures/block/false_morel.png) False Morel (Spider Eye alternative)
   - Mushrooms, including the [False Morel](#false-morel), can be placed in Compost as spores to grow them at a faster rate than their natural spread, at the cost of eventually depleting the compost of its nutrients. Spent compost can be recycled into more compost as a brown material.
 
-> *References: [The Carbon:Nitrogen Ratio (C:N)](http://www.homecompostingmadeeasy.com/carbonnitrogenratio.html)*
+> _References: [The Carbon:Nitrogen Ratio (C:N)](http://www.homecompostingmadeeasy.com/carbonnitrogenratio.html)_
 ```
 
 Vanilla has since implemented its own Composter, which produces Bone Meal.

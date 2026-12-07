@@ -1,6 +1,3 @@
 {
-  "values": [
-    "#forge:eggs",
-    "veganoption:plastic_egg"
-  ]
+  "values": ["#forge:eggs", "veganoption:plastic_egg"]
 }

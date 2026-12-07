@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:resin"
-            ]
+            "items": ["veganoption:resin"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_resin"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_resin"]],
   "rewards": {
-    "recipes": [
-      "veganoption:rosin"
-    ]
+    "recipes": ["veganoption:rosin"]
   }
 }

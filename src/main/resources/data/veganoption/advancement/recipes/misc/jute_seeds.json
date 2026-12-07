@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:jute_stalk"
-            ]
+            "items": ["veganoption:jute_stalk"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_jute"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_jute"]],
   "rewards": {
-    "recipes": [
-      "veganoption:jute_seeds"
-    ]
+    "recipes": ["veganoption:jute_seeds"]
   }
 }

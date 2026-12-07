@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "ingredients": [
-    "veganoption:jute_stalk"
-  ],
+  "ingredients": ["veganoption:jute_stalk"],
   "result": {
     "id": "veganoption:jute_seeds"
   }

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:bioplastic"
-            ]
+            "items": ["veganoption:bioplastic"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_plastic_sheet"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_plastic_sheet"]],
   "rewards": {
-    "recipes": [
-      "veganoption:plastic_rod"
-    ]
+    "recipes": ["veganoption:plastic_rod"]
   }
 }

@@ -1,6 +1,6 @@
 {
-	"render_type": "translucent",
-	"textures": {
-		"particle": "veganoption:block/lye_water_still"
-	}
+  "render_type": "translucent",
+  "textures": {
+    "particle": "veganoption:block/lye_water_still"
+  }
 }

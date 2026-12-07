@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:papier_mache"
-            ]
+            "items": ["veganoption:papier_mache"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_papier_mache"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_papier_mache"]],
   "rewards": {
-    "recipes": [
-      "minecraft:piglin_head"
-    ]
+    "recipes": ["minecraft:piglin_head"]
   }
 }

@@ -5,11 +5,7 @@
     "/": "#forge:rods/wooden",
     "c": "minecraft:chest"
   },
-  "pattern": [
-    "/c/",
-    "/ /",
-    " / "
-  ],
+  "pattern": ["/c/", "/ /", " / "],
   "result": {
     "id": "veganoption:composter"
   }

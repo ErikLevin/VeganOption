@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:hay_block"
-            ]
+            "items": ["minecraft:hay_block"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_hay"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_hay"]],
   "rewards": {
-    "recipes": [
-      "veganoption:straw_bed"
-    ]
+    "recipes": ["veganoption:straw_bed"]
   }
 }

@@ -1,6 +1,3 @@
 {
-  "values": [
-    "minecraft:pufferfish",
-    "veganoption:frozen_bubble"
-  ]
+  "values": ["minecraft:pufferfish", "veganoption:frozen_bubble"]
 }

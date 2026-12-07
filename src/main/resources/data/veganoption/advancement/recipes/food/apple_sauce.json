@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:bowl"
-            ]
+            "items": ["minecraft:bowl"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_bowl"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_bowl"]],
   "rewards": {
-    "recipes": [
-      "veganoption:apple_sauce"
-    ]
+    "recipes": ["veganoption:apple_sauce"]
   }
 }

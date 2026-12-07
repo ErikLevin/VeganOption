@@ -4,10 +4,7 @@
   "key": {
     "~": "veganoption:kapok_tuft"
   },
-  "pattern": [
-    "~~",
-    "~~"
-  ],
+  "pattern": ["~~", "~~"],
   "result": {
     "id": "veganoption:white_kapok"
   }

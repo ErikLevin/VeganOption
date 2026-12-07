@@ -5,10 +5,7 @@
     "=": "#minecraft:planks",
     "~": "minecraft:hay_block"
   },
-  "pattern": [
-    "~~~",
-    "==="
-  ],
+  "pattern": ["~~~", "==="],
   "result": {
     "id": "veganoption:straw_bed"
   }

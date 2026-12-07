@@ -4,11 +4,7 @@
   "key": {
     "o": "#forge:sheets/plastic"
   },
-  "pattern": [
-    " o ",
-    "o o",
-    " o "
-  ],
+  "pattern": [" o ", "o o", " o "],
   "result": {
     "id": "veganoption:plastic_egg"
   }

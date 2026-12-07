@@ -10,24 +10,21 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.material.Fluid;
 
-public class GenericBucketItem extends BucketItem
-{
-	public GenericBucketItem(Fluid contents, Properties builder)
-	{
-		super(contents, builder);
-		DispenserBlock.registerBehavior(this, new GenericBucketItem.DispenserBehavior());
-	}
+public class GenericBucketItem extends BucketItem {
+  public GenericBucketItem(Fluid contents, Properties builder) {
+    super(contents, builder);
+    DispenserBlock.registerBehavior(this, new GenericBucketItem.DispenserBehavior());
+  }
 
-	private static class DispenserBehavior extends DefaultDispenseItemBehavior
-	{
-		@Override
-		public ItemStack execute(BlockSource blockSource, ItemStack itemStack)
-		{
-			BlockPos blockpos = blockSource.pos().relative(blockSource.state().getValue(DispenserBlock.FACING));
-			if (((DispensibleContainerItem) itemStack.getItem()).emptyContents(null, blockSource.level(), blockpos, null))
-				return new ItemStack(Items.BUCKET);
-			else
-				return super.execute(blockSource, itemStack);
-		}
-	}
+  private static class DispenserBehavior extends DefaultDispenseItemBehavior {
+    @Override
+    public ItemStack execute(BlockSource blockSource, ItemStack itemStack) {
+      BlockPos blockpos =
+          blockSource.pos().relative(blockSource.state().getValue(DispenserBlock.FACING));
+      if (((DispensibleContainerItem) itemStack.getItem())
+          .emptyContents(null, blockSource.level(), blockpos, null))
+        return new ItemStack(Items.BUCKET);
+      else return super.execute(blockSource, itemStack);
+    }
+  }
 }

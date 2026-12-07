@@ -1,7 +1,3 @@
 {
-  "values": [
-    "minecraft:egg",
-    "minecraft:turtle_egg",
-    "minecraft:sniffer_egg"
-  ]
+  "values": ["minecraft:egg", "minecraft:turtle_egg", "minecraft:sniffer_egg"]
 }

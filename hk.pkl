@@ -4,9 +4,13 @@ import "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Builtin
 // Using a coding agent? See https://hk.jdx.dev/agents
 
 steps {
+  ["google-java-format"] = Builtins.google_java_format
   ["mise"] = Builtins.mise
+  ["newlines"] = Builtins.newlines
+  ["oxfmt"] = Builtins.oxfmt
   ["pkl"] = Builtins.pkl
   ["pkl-format"] = Builtins.pkl_format
+  ["trailing-whitespace"] = Builtins.trailing_whitespace
 }
 
 hooks {

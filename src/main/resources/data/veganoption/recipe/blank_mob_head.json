@@ -5,11 +5,7 @@
     "/": "veganoption:papier_mache",
     "m": "minecraft:melon"
   },
-  "pattern": [
-    "///",
-    "/m/",
-    "///"
-  ],
+  "pattern": ["///", "/m/", "///"],
   "result": {
     "id": "veganoption:blank_mob_head"
   }

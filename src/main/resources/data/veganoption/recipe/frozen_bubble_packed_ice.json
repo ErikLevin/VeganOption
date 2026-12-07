@@ -1,10 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "ingredients": [
-    "minecraft:packed_ice",
-    "veganoption:soap_solution"
-  ],
+  "ingredients": ["minecraft:packed_ice", "veganoption:soap_solution"],
   "result": {
     "id": "veganoption:frozen_bubble"
   }

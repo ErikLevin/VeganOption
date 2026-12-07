@@ -5,11 +5,7 @@
     "d": "#forge:dyes/brown",
     "h": "veganoption:blank_mob_head"
   },
-  "pattern": [
-    "ddd",
-    "dhd",
-    "ddd"
-  ],
+  "pattern": ["ddd", "dhd", "ddd"],
   "result": {
     "id": "minecraft:player_head"
   }

@@ -1,11 +1,7 @@
 {
   "type": "veganoption:crafting_shapeless_damage_item",
   "category": "misc",
-  "ingredients": [
-    "#veganoption:soap",
-    "minecraft:sugar",
-    "minecraft:potion"
-  ],
+  "ingredients": ["#veganoption:soap", "minecraft:sugar", "minecraft:potion"],
   "result": {
     "id": "veganoption:soap_solution"
   }

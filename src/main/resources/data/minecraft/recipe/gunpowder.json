@@ -1,11 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "ingredients": [
-    "minecraft:charcoal",
-    "#forge:dusts/sulfur",
-    "#forge:dusts/saltpeter"
-  ],
+  "ingredients": ["minecraft:charcoal", "#forge:dusts/sulfur", "#forge:dusts/saltpeter"],
   "result": {
     "id": "minecraft:gunpowder"
   }

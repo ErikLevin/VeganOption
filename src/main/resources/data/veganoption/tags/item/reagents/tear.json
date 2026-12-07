@@ -1,6 +1,3 @@
 {
-  "values": [
-    "minecraft:ghast_tear",
-    "veganoption:suffering_proof"
-  ]
+  "values": ["minecraft:ghast_tear", "veganoption:suffering_proof"]
 }

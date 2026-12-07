@@ -1,7 +1,3 @@
 {
-  "values": [
-    "veganoption:compost",
-    "veganoption:mushroom_compost",
-    "veganoption:spent_compost"
-  ]
+  "values": ["veganoption:compost", "veganoption:mushroom_compost", "veganoption:spent_compost"]
 }

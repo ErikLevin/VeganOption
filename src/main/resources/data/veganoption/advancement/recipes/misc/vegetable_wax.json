@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:vegetable_oil"
-            ]
+            "items": ["veganoption:vegetable_oil"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_oil"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_oil"]],
   "rewards": {
-    "recipes": [
-      "veganoption:vegetable_wax"
-    ]
+    "recipes": ["veganoption:vegetable_wax"]
   }
 }

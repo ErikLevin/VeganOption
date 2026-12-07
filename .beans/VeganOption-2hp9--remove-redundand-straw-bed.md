@@ -7,7 +7,7 @@ priority: low
 created_at: 2026-12-06T04:36:12Z
 updated_at: 2026-12-06T04:36:47Z
 blocked_by:
-    - VeganOption-3ngb
+  - VeganOption-3ngb
 ---
 
 This mod has added a Straw Bed block.

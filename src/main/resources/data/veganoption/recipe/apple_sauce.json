@@ -1,10 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "ingredients": [
-    "minecraft:apple",
-    "minecraft:bowl"
-  ],
+  "ingredients": ["minecraft:apple", "minecraft:bowl"],
   "result": {
     "id": "veganoption:apple_sauce"
   }

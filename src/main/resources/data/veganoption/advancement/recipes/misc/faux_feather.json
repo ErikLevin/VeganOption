@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:kapok_tuft"
-            ]
+            "items": ["veganoption:kapok_tuft"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_kapok"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_kapok"]],
   "rewards": {
-    "recipes": [
-      "veganoption:faux_feather"
-    ]
+    "recipes": ["veganoption:faux_feather"]
   }
 }

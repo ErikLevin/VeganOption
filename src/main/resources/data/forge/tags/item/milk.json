@@ -1,6 +1,3 @@
 {
-  "values": [
-    "minecraft:milk_bucket",
-    "veganoption:plant_milk_bucket"
-  ]
+  "values": ["minecraft:milk_bucket", "veganoption:plant_milk_bucket"]
 }

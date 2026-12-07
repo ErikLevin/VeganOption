@@ -1,6 +1,3 @@
 {
-  "values": [
-    "veganoption:burlap_boots",
-    "minecraft:leather_boots"
-  ]
+  "values": ["veganoption:burlap_boots", "minecraft:leather_boots"]
 }

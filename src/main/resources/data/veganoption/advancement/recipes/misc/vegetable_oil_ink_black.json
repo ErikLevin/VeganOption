@@ -11,24 +11,15 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:vegetable_oil"
-            ]
+            "items": ["veganoption:vegetable_oil"]
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_vegetable_oil"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_vegetable_oil"]],
   "rewards": {
-    "recipes": [
-      "veganoption:vegetable_oil_ink_black"
-    ]
+    "recipes": ["veganoption:vegetable_oil_ink_black"]
   }
 }

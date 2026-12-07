@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:false_morel"
-            ]
+            "items": ["veganoption:false_morel"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_false_morel"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_false_morel"]],
   "rewards": {
-    "recipes": [
-      "veganoption:false_morel_fermented"
-    ]
+    "recipes": ["veganoption:false_morel_fermented"]
   }
 }

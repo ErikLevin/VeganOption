@@ -1,11 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "ingredients": [
-    "veganoption:false_morel",
-    "minecraft:brown_mushroom",
-    "minecraft:sugar"
-  ],
+  "ingredients": ["veganoption:false_morel", "minecraft:brown_mushroom", "minecraft:sugar"],
   "result": {
     "id": "veganoption:false_morel_fermented"
   }

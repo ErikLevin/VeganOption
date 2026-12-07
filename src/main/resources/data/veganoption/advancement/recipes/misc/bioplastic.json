@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:potato_starch"
-            ]
+            "items": ["veganoption:potato_starch"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_potato_starch"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_potato_starch"]],
   "rewards": {
-    "recipes": [
-      "veganoption:bioplastic"
-    ]
+    "recipes": ["veganoption:bioplastic"]
   }
 }

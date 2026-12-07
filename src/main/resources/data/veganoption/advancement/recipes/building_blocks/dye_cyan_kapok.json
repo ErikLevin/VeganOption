@@ -11,15 +11,8 @@
       "trigger": "minecraft:tick"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "unlock_right_away"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "unlock_right_away"]],
   "rewards": {
-    "recipes": [
-      "veganoption:dye_cyan_kapok"
-    ]
+    "recipes": ["veganoption:dye_cyan_kapok"]
   }
 }

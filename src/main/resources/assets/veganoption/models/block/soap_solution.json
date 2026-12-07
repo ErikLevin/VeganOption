@@ -1,6 +1,6 @@
 {
-	"render_type": "translucent",
-	"textures": {
-		"particle": "veganoption:block/soap_solution_still"
-	}
+  "render_type": "translucent",
+  "textures": {
+    "particle": "veganoption:block/soap_solution_still"
+  }
 }

@@ -1,6 +1,7 @@
 package squeek.veganoption.blocks;
 
 import com.mojang.serialization.MapCodec;
+import java.util.Random;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
@@ -20,12 +21,10 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EndPortalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.redstone.Orientation;
-import squeek.veganoption.registry.RegistrationContext;
 import squeek.veganoption.blocks.entities.EnderRiftBlockEntity;
 import squeek.veganoption.content.modules.Ender;
 import squeek.veganoption.helpers.BlockHelper;
@@ -33,138 +32,152 @@ import squeek.veganoption.helpers.MiscHelper;
 import squeek.veganoption.helpers.RandomHelper;
 import squeek.veganoption.network.EnderRiftParticlePacketPayload;
 import squeek.veganoption.network.NetworkHelper;
+import squeek.veganoption.registry.RegistrationContext;
 
-import java.util.Random;
+public class EnderRiftBlock extends EndPortalBlock implements IFluidFlowHandler {
+  private static final MapCodec<EndPortalBlock> CODEC = simpleCodec(p -> new EnderRiftBlock());
+  public static final int BLOCK_TELEPORT_RADIUS = 4;
+  public static final int NAUSEA_LENGTH_IN_SECONDS = 5;
 
-public class EnderRiftBlock extends EndPortalBlock implements IFluidFlowHandler
-{
-	private static final MapCodec<EndPortalBlock> CODEC = simpleCodec(p -> new EnderRiftBlock());
-	public static final int BLOCK_TELEPORT_RADIUS = 4;
-	public static final int NAUSEA_LENGTH_IN_SECONDS = 5;
+  public EnderRiftBlock() {
+    super(
+        RegistrationContext.blockProperties()
+            .mapColor(MapColor.NONE)
+            .noCollision()
+            .randomTicks()
+            .lightLevel(state -> 15)
+            .strength(-1f, 6000000f)
+            .noLootTable());
+  }
 
-	public EnderRiftBlock()
-	{
-		super(RegistrationContext.blockProperties()
-			.mapColor(MapColor.NONE)
-			.noCollision()
-			.randomTicks()
-			.lightLevel(state -> 15)
-			.strength(-1f, 6000000f)
-			.noLootTable());
-	}
+  @Override
+  public MapCodec<EndPortalBlock> codec() {
+    return CODEC;
+  }
 
-	@Override
-	public MapCodec<EndPortalBlock> codec()
-	{
-		return CODEC;
-	}
+  @Override
+  public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    return new EnderRiftBlockEntity(pos, state);
+  }
 
-	@Override
-	public BlockEntity newBlockEntity(BlockPos pos, BlockState state)
-	{
-		return new EnderRiftBlockEntity(pos, state);
-	}
+  @Override
+  public boolean onFluidFlowInto(LevelAccessor level, BlockPos pos, int amount) {
+    // absorb fluid flow
+    return true;
+  }
 
-	@Override
-	public boolean onFluidFlowInto(LevelAccessor level, BlockPos pos, int amount)
-	{
-		// absorb fluid flow
-		return true;
-	}
+  @Override
+  protected void randomTick(
+      BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    super.randomTick(state, level, pos, random);
 
-	@Override
-	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
-	{
-		super.randomTick(state, level, pos, random);
+    BlockPos aboveBlockPos = pos.above();
+    BlockPos belowBlockPos = pos.below();
+    if (BlockHelper.isWater(level, aboveBlockPos)
+        && level.getBlockState(belowBlockPos).canBeReplaced()) {
+      BlockPos sourceBlockToConsume =
+          BlockHelper.followWaterStreamToSourceBlock(level, aboveBlockPos);
+      if (sourceBlockToConsume != null) {
+        BlockHelper.setBlockToAir(level, sourceBlockToConsume);
 
-		BlockPos aboveBlockPos = pos.above();
-		BlockPos belowBlockPos = pos.below();
-		if (BlockHelper.isWater(level, aboveBlockPos) && level.getBlockState(belowBlockPos).canBeReplaced())
-		{
-			BlockPos sourceBlockToConsume = BlockHelper.followWaterStreamToSourceBlock(level, aboveBlockPos);
-			if (sourceBlockToConsume != null)
-			{
-				BlockHelper.setBlockToAir(level, sourceBlockToConsume);
+        if (!level.isBrightOutside()) {
+          int enderLevel = 1;
+          if (level.getFluidState(belowBlockPos).is(Ender.rawEnderStill.get())) {
+            enderLevel =
+                Math.min(
+                    enderLevel + level.getFluidState(belowBlockPos).getValue(FlowingFluid.LEVEL),
+                    8);
+          }
+          level.setBlockAndUpdate(
+              belowBlockPos,
+              Ender.rawEnderStill
+                  .get()
+                  .defaultFluidState()
+                  .setValue(FlowingFluid.LEVEL, enderLevel)
+                  .createLegacyBlock());
+        } else {
+          BlockPos[] blocksInRadius =
+              BlockHelper.getBlocksInRadiusAround(pos, BLOCK_TELEPORT_RADIUS);
+          blocksInRadius = BlockHelper.filterBlockListToBreakable(level, blocksInRadius);
+          if (blocksInRadius.length > 0) {
+            // TODO: teleport block to the end?
+            BlockPos blockPosToSwallow =
+                blocksInRadius[RandomHelper.random.nextInt(blocksInRadius.length)];
+            BlockHelper.setBlockToAir(level, blockPosToSwallow);
+            level.playSound(
+                null,
+                blockPosToSwallow,
+                SoundEvents.ENDERMAN_TELEPORT,
+                SoundSource.BLOCKS,
+                1.0F,
+                1.0F);
 
-				if (!level.isBrightOutside())
-				{
-					int enderLevel = 1;
-					if (level.getFluidState(belowBlockPos).is(Ender.rawEnderStill.get()))
-					{
-						enderLevel = Math.min(enderLevel + level.getFluidState(belowBlockPos).getValue(FlowingFluid.LEVEL), 8);
-					}
-					level.setBlockAndUpdate(belowBlockPos, Ender.rawEnderStill.get().defaultFluidState().setValue(FlowingFluid.LEVEL, enderLevel).createLegacyBlock());
-				}
-				else
-				{
-					BlockPos[] blocksInRadius = BlockHelper.getBlocksInRadiusAround(pos, BLOCK_TELEPORT_RADIUS);
-					blocksInRadius = BlockHelper.filterBlockListToBreakable(level, blocksInRadius);
-					if (blocksInRadius.length > 0)
-					{
-						// TODO: teleport block to the end?
-						BlockPos blockPosToSwallow = blocksInRadius[RandomHelper.random.nextInt(blocksInRadius.length)];
-						BlockHelper.setBlockToAir(level, blockPosToSwallow);
-						level.playSound(null, blockPosToSwallow, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (!level.isClientSide()) {
+              int x = blockPosToSwallow.getX();
+              int y = blockPosToSwallow.getY();
+              int z = blockPosToSwallow.getZ();
+              NetworkHelper.sendToPlayersAround(
+                  level, x, y, z, 80, new EnderRiftParticlePacketPayload(x, y, z));
+            }
+          }
+        }
+      }
+    }
+  }
 
-						if (!level.isClientSide())
-						{
-							int x = blockPosToSwallow.getX();
-							int y = blockPosToSwallow.getY();
-							int z = blockPosToSwallow.getZ();
-							NetworkHelper.sendToPlayersAround(level, x, y, z, 80, new EnderRiftParticlePacketPayload(x, y, z));
-						}
-					}
-				}
-			}
-		}
-	}
+  @Environment(EnvType.CLIENT)
+  public static void spawnBlockTeleportFX(Level level, double x, double y, double z, Random rand) {
+    for (int i = 0; i < 128; ++i) {
+      double posX = x + rand.nextDouble();
+      double posY = y + rand.nextDouble();
+      double posZ = z + rand.nextDouble();
+      double velX = rand.nextDouble() - 0.5D;
+      double velY = rand.nextDouble() - 0.5D;
+      double velZ = rand.nextDouble() - 0.5D;
 
-	@Environment(EnvType.CLIENT)
-	public static void spawnBlockTeleportFX(Level level, double x, double y, double z, Random rand)
-	{
-		for (int i = 0; i < 128; ++i)
-		{
-			double posX = x + rand.nextDouble();
-			double posY = y + rand.nextDouble();
-			double posZ = z + rand.nextDouble();
-			double velX = rand.nextDouble() - 0.5D;
-			double velY = rand.nextDouble() - 0.5D;
-			double velZ = rand.nextDouble() - 0.5D;
+      level.addParticle(ParticleTypes.PORTAL, posX, posY, posZ, velX, velY, velZ);
+    }
+  }
 
-			level.addParticle(ParticleTypes.PORTAL, posX, posY, posZ, velX, velY, velZ);
-		}
-	}
+  @Override
+  protected void neighborChanged(
+      BlockState state,
+      Level level,
+      BlockPos pos,
+      Block block,
+      Orientation orientation,
+      boolean isMoving) {
+    super.neighborChanged(state, level, pos, block, orientation, isMoving);
 
-	@Override
-	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation, boolean isMoving)
-	{
-		super.neighborChanged(state, level, pos, block, orientation, isMoving);
+    if (!canSurvive(state, level, pos)) BlockHelper.setBlockToAir(level, pos);
+  }
 
-		if (!canSurvive(state, level, pos))
-			BlockHelper.setBlockToAir(level, pos);
-	}
+  @Override
+  protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    return isValidPortalLocation(level, pos) && super.canSurvive(state, level, pos);
+  }
 
-	@Override
-	protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
-	{
-		return isValidPortalLocation(level, pos) && super.canSurvive(state, level, pos);
-	}
+  public static boolean isValidPortalLocation(LevelReader level, BlockPos blockPos) {
+    for (BlockPos blockToCheck : BlockHelper.getBlocksAdjacentTo(blockPos)) {
+      if (!(level.getBlockState(blockToCheck).getBlock() instanceof EncrustedObsidianBlock))
+        return false;
+    }
+    return true;
+  }
 
-	public static boolean isValidPortalLocation(LevelReader level, BlockPos blockPos)
-	{
-		for (BlockPos blockToCheck : BlockHelper.getBlocksAdjacentTo(blockPos))
-		{
-			if (!(level.getBlockState(blockToCheck).getBlock() instanceof EncrustedObsidianBlock))
-				return false;
-		}
-		return true;
-	}
-
-	// by not calling the super's method, this also stops colliding entities from teleporting to the end
-	@Override
-	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise)
-	{
-		if (entity instanceof Player player)
-			player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, MiscHelper.TICKS_PER_SEC * NAUSEA_LENGTH_IN_SECONDS));
-	}
+  // by not calling the super's method, this also stops colliding entities from teleporting to the
+  // end
+  @Override
+  protected void entityInside(
+      BlockState state,
+      Level level,
+      BlockPos pos,
+      Entity entity,
+      InsideBlockEffectApplier effectApplier,
+      boolean isPrecise) {
+    if (entity instanceof Player player)
+      player.addEffect(
+          new MobEffectInstance(
+              MobEffects.NAUSEA, MiscHelper.TICKS_PER_SEC * NAUSEA_LENGTH_IN_SECONDS));
+  }
 }

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:jute_fibre"
-            ]
+            "items": ["veganoption:jute_fibre"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_jute"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_jute"]],
   "rewards": {
-    "recipes": [
-      "veganoption:burlap"
-    ]
+    "recipes": ["veganoption:burlap"]
   }
 }

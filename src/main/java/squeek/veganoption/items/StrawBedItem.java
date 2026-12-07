@@ -1,6 +1,6 @@
 package squeek.veganoption.items;
 
-import squeek.veganoption.registry.RegistrationContext;
+import java.util.function.Consumer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BedItem;
@@ -10,21 +10,21 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.BedBlock;
 import squeek.veganoption.helpers.LangHelper;
+import squeek.veganoption.registry.RegistrationContext;
 
-import java.util.function.Consumer;
+public class StrawBedItem extends BedItem {
+  public StrawBedItem(BedBlock bed) {
+    super(bed, RegistrationContext.itemProperties().stacksTo(1));
+  }
 
-public class StrawBedItem extends BedItem
-{
-	public StrawBedItem(BedBlock bed)
-	{
-		super(bed, RegistrationContext.itemProperties().stacksTo(1));
-	}
-
-	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag advanced)
-	{
-		if (display.shows(DataComponents.ITEM_NAME))
-			tooltip.accept(LangHelper.tooltip("straw_bed"));
-		super.appendHoverText(stack, context, display, tooltip, advanced);
-	}
+  @Override
+  public void appendHoverText(
+      ItemStack stack,
+      Item.TooltipContext context,
+      TooltipDisplay display,
+      Consumer<Component> tooltip,
+      TooltipFlag advanced) {
+    if (display.shows(DataComponents.ITEM_NAME)) tooltip.accept(LangHelper.tooltip("straw_bed"));
+    super.appendHoverText(stack, context, display, tooltip, advanced);
+  }
 }

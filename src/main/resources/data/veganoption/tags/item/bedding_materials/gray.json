@@ -1,6 +1,3 @@
 {
-  "values": [
-    "veganoption:gray_kapok",
-    "minecraft:gray_wool"
-  ]
+  "values": ["veganoption:gray_kapok", "minecraft:gray_wool"]
 }

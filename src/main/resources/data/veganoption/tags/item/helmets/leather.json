@@ -1,6 +1,3 @@
 {
-  "values": [
-    "veganoption:burlap_helmet",
-    "minecraft:leather_helmet"
-  ]
+  "values": ["veganoption:burlap_helmet", "minecraft:leather_helmet"]
 }

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:cauldron"
-            ]
+            "items": ["minecraft:cauldron"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_cauldron"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_cauldron"]],
   "rewards": {
-    "recipes": [
-      "veganoption:spout"
-    ]
+    "recipes": ["veganoption:spout"]
   }
 }

@@ -5,11 +5,7 @@
     "d": "#forge:dyes/light_gray",
     "h": "veganoption:blank_mob_head"
   },
-  "pattern": [
-    "ddd",
-    "dhd",
-    "ddd"
-  ],
+  "pattern": ["ddd", "dhd", "ddd"],
   "result": {
     "id": "minecraft:skeleton_skull"
   }

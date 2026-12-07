@@ -5,11 +5,7 @@
     "d": "#forge:dyes/green",
     "h": "veganoption:blank_mob_head"
   },
-  "pattern": [
-    "ddd",
-    "dhd",
-    "ddd"
-  ],
+  "pattern": ["ddd", "dhd", "ddd"],
   "result": {
     "id": "minecraft:zombie_head"
   }

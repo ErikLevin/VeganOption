@@ -13,15 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import squeek.veganoption.content.modifiers.CraftingModifier;
 
 @Mixin(ResultSlot.class)
-public abstract class ResultSlotMixin
-{
-	@Shadow
-	@Final
-	private CraftingContainer craftSlots;
+public abstract class ResultSlotMixin {
+  @Shadow @Final private CraftingContainer craftSlots;
 
-	@Inject(method = "onTake", at = @At("HEAD"))
-	private void veganoption$onTake(Player player, ItemStack carried, CallbackInfo ci)
-	{
-		CraftingModifier.onItemCrafted(player, carried, this.craftSlots);
-	}
+  @Inject(method = "onTake", at = @At("HEAD"))
+  private void veganoption$onTake(Player player, ItemStack carried, CallbackInfo ci) {
+    CraftingModifier.onItemCrafted(player, carried, this.craftSlots);
+  }
 }

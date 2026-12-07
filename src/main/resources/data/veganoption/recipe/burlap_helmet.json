@@ -4,10 +4,7 @@
   "key": {
     "X": "veganoption:burlap"
   },
-  "pattern": [
-    "XXX",
-    "X X"
-  ],
+  "pattern": ["XXX", "X X"],
   "result": {
     "id": "veganoption:burlap_helmet"
   }

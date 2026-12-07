@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:plastic_rod"
-            ]
+            "items": ["veganoption:plastic_rod"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_plastic_rod"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_plastic_rod"]],
   "rewards": {
-    "recipes": [
-      "minecraft:blaze_rod"
-    ]
+    "recipes": ["minecraft:blaze_rod"]
   }
 }

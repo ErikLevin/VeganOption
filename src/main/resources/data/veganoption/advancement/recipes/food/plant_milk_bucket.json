@@ -11,24 +11,15 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:water_bucket"
-            ]
+            "items": ["minecraft:water_bucket"]
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_water_bucket"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_water_bucket"]],
   "rewards": {
-    "recipes": [
-      "veganoption:plant_milk_bucket"
-    ]
+    "recipes": ["veganoption:plant_milk_bucket"]
   }
 }

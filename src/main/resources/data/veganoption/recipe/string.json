@@ -4,9 +4,7 @@
   "key": {
     "~": "veganoption:kapok_tuft"
   },
-  "pattern": [
-    "~~~"
-  ],
+  "pattern": ["~~~"],
   "result": {
     "id": "minecraft:string"
   }

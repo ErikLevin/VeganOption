@@ -1,6 +1,3 @@
 {
-  "values": [
-    "veganoption:burlap_chestplate",
-    "minecraft:leather_chestplate"
-  ]
+  "values": ["veganoption:burlap_chestplate", "minecraft:leather_chestplate"]
 }

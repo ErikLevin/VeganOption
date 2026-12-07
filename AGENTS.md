@@ -4,6 +4,8 @@
 
 This project is a mod for Minecraft.
 
+Commit hooks are managed with hk. If you encounter pre-commit errors, try `hk fix`.
+
 ## Beans Usage Guide for Agents
 
 This project uses **beans**, an agentic-first issue tracker. Issues are called "beans", and you can use the "beans" CLI to manage them.

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:compost"
-            ]
+            "items": ["veganoption:compost"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_compost"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_compost"]],
   "rewards": {
-    "recipes": [
-      "veganoption:fertilizer"
-    ]
+    "recipes": ["veganoption:fertilizer"]
   }
 }

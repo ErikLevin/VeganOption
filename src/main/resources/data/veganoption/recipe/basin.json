@@ -5,11 +5,7 @@
     "c": "minecraft:cauldron",
     "g": "#forge:glass/colorless"
   },
-  "pattern": [
-    " g ",
-    "gcg",
-    " g "
-  ],
+  "pattern": [" g ", "gcg", " g "],
   "result": {
     "id": "veganoption:basin"
   }

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:soap"
-            ]
+            "items": ["veganoption:soap"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_soap"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_soap"]],
   "rewards": {
-    "recipes": [
-      "veganoption:soap_solution"
-    ]
+    "recipes": ["veganoption:soap_solution"]
   }
 }

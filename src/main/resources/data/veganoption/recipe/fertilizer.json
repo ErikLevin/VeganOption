@@ -1,10 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "ingredients": [
-    "veganoption:compost",
-    "#forge:dusts/saltpeter"
-  ],
+  "ingredients": ["veganoption:compost", "#forge:dusts/saltpeter"],
   "result": {
     "id": "veganoption:fertilizer",
     "count": 8

@@ -29,7 +29,6 @@ If it also supports 26.3, even better. But 26.2 is the priority.
 Use the latest versions of Fabric, Java, Gradle that allows it to support Minecraft version 26.2.
 Upgrade from old versions.
 
-
 ## Todos
 
 - [x] Set up Fabric Loom build (MC 26.2, loader 0.20.1, Loom 1.19-SNAPSHOT, Gradle 9.8.2, Java 25)

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "veganoption:suffering_fragment"
-            ]
+            "items": ["veganoption:suffering_fragment"]
           }
         ]
       },
@@ -20,15 +18,8 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
-  "requirements": [
-    [
-      "has_the_recipe",
-      "has_fragment"
-    ]
-  ],
+  "requirements": [["has_the_recipe", "has_fragment"]],
   "rewards": {
-    "recipes": [
-      "veganoption:suffering_proof"
-    ]
+    "recipes": ["veganoption:suffering_proof"]
   }
 }

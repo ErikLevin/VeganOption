@@ -1,6 +1,3 @@
 {
-  "values": [
-    "minecraft:honey_bottle",
-    "veganoption:syrup_bottle"
-  ]
+  "values": ["minecraft:honey_bottle", "veganoption:syrup_bottle"]
 }

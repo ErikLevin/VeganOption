@@ -4,11 +4,7 @@
   "key": {
     "/": "veganoption:jute_stalk"
   },
-  "pattern": [
-    "///",
-    "///",
-    "///"
-  ],
+  "pattern": ["///", "///", "///"],
   "result": {
     "id": "veganoption:bundled_jute"
   }

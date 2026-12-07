@@ -4,10 +4,7 @@
   "key": {
     "~": "#forge:fibres"
   },
-  "pattern": [
-    "~~",
-    "~~"
-  ],
+  "pattern": ["~~", "~~"],
   "result": {
     "id": "veganoption:burlap"
   }
