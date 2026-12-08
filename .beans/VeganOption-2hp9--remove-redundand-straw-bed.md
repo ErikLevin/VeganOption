@@ -3,9 +3,9 @@
 title: Remove redundant Straw Bed
 status: todo
 type: task
-priority: low
+priority: deferred
 created_at: 2026-12-06T04:36:12Z
-updated_at: 2026-12-06T04:36:47Z
+updated_at: 2026-12-08T01:18:20Z
 blocked_by:
   - VeganOption-3ngb
 ---

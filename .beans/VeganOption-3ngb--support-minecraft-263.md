@@ -3,9 +3,9 @@
 title: Support Minecraft 26.3
 status: todo
 type: feature
-priority: low
+priority: deferred
 created_at: 2026-12-06T03:22:09Z
-updated_at: 2026-12-06T04:02:26Z
+updated_at: 2026-12-08T01:18:17Z
 ---
 
 The Fabric port (bean aj8k) supports MC 26.2 only. MC 26.3 has further breaking API changes that need their own migration pass:

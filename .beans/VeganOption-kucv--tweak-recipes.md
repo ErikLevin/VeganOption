@@ -17,5 +17,7 @@ My philosophy is to prioritize gameplay and game balance, and preferably having 
   - Figure out another recipe. Water bottle + charcoal? <https://en.wikipedia.org/wiki/Ink#History>
 - The Jute pathway requires Large Ferns which only occur in the three taiga biomes.
   - Enable some other source of jute/plant fibers? Grass or Wheat (emulating flax)? Entirely new Cotton plant? (An original design goal of the mod was to not add new plants, but I can break that if warranted.)
+- Kapok (Wool alternative) can only be sourced from the jungle biome. But sheep are everywhere, spawn in like 20 biomes.
+  - Add more sources for a Wool alternative. Looking at Cotton again?
 - ... Anything else disproportionately hard to source? Look through the list and have a think.
 - Don't forget to update README.

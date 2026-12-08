@@ -3,9 +3,11 @@
 title: Block item usage/crafting descriptions are unreachable after the 26.2 port
 status: todo
 type: bug
-priority: normal
+priority: low
 created_at: 2026-12-08T00:34:15Z
-updated_at: 2026-12-08T00:34:26Z
+updated_at: 2026-12-08T01:23:30Z
+blocking:
+  - VeganOption-vkms
 ---
 
 Usage/crafting descriptions for block items no longer appear in game.
