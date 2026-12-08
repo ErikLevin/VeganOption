@@ -3,9 +3,9 @@
 title: Port False Morel production to vanilla Composter, remove redundant mod Composter
 status: todo
 type: task
-priority: high
+priority: normal
 created_at: 2026-12-06T03:46:49Z
-updated_at: 2026-12-06T04:06:33Z
+updated_at: 2026-12-08T00:02:55Z
 ---
 
 This mod added a Composter block. Here is the information from the README about composting:

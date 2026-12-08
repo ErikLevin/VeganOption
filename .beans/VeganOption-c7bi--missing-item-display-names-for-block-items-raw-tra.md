@@ -3,8 +3,9 @@
 title: Missing item display names for block items (raw translation keys in game)
 status: todo
 type: bug
+priority: high
 created_at: 2026-12-07T01:11:59Z
-updated_at: 2026-12-07T01:11:59Z
+updated_at: 2026-12-08T00:02:41Z
 ---
 
 Confirmed in client: most block items show their raw translation key (`item.veganoption.<path>`) instead of their display name.
