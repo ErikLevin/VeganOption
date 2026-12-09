@@ -4,13 +4,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.material.Fluid;
 
 public class MiscHelper {
@@ -21,15 +18,6 @@ public class MiscHelper {
   public static final int STANDARD_GUI_WIDTH = 176;
   public static final int STANDARD_SLOT_WIDTH = 18;
   public static final int STANDARD_SLOT_HEIGHT = 18;
-
-  private static MinecraftServer currentServer;
-
-  static {
-    ServerLifecycleEvents.SERVER_STARTING.register(server -> currentServer = server);
-    ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
-      if (server == currentServer) currentServer = null;
-    });
-  }
 
   public static Item getMatchingItemFromList(Collection<Item> haystack, Item needle) {
     if (haystack != null) {
@@ -46,17 +34,6 @@ public class MiscHelper {
       }
     }
     return null;
-  }
-
-  /**
-   * The RecipeManager is only available on the server; in 26.2 the client no longer holds one, as
-   * crafting results are computed server-side.
-   */
-  public static RecipeManager getRecipeManager() {
-    if (currentServer != null) return currentServer.getRecipeManager();
-
-    throw new IllegalStateException(
-        "[Vegan Option] RecipeManager is only available on the server!");
   }
 
   /** Creates a shuffled copy of the provided list */

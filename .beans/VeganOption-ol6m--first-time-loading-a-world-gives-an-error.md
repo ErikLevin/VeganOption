@@ -1,10 +1,11 @@
 ---
 # VeganOption-ol6m
 title: First time loading a world gives an error?
-status: todo
+status: completed
 type: task
+priority: normal
 created_at: 2026-12-08T00:08:16Z
-updated_at: 2026-12-08T00:08:16Z
+updated_at: 2026-12-09T20:53:07Z
 ---
 
 When this mod is enabled, every time when _first_ attempting to load a (single player) world after starting Minecraft, it fails with an error
@@ -39,3 +40,22 @@ java.lang.IllegalStateException: [Vegan Option] RecipeManager is only available 
   at knot//net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:320)
   at java.base/java.lang.Thread.run(Thread.java:1474)
 ```
+
+## Investigation
+
+Root cause: `MiscHelper` registers its `SERVER_STARTING` listener from a static initializer, but nothing touches `MiscHelper` before the first server start. The class is first initialized _during_ the first `SERVER_STARTING` dispatch (via `ContentModuleHandler.finishModules()` -> `RelationshipRegistry.addRelationship()`), so the newly registered listener is not part of that dispatch. `currentServer` therefore stays null until a later server start, which is why the second world load works and all loads after it keep working.
+
+Fix: don't cache a global server. `SYNC_DATA_PACK_CONTENTS` hands us the joining `ServerPlayer`, whose level gives the live server, so pass `player.level().getServer()` into `convertRecipes` and use `server.getRecipeManager()` directly.
+
+- [x] Remove `currentServer`/`getRecipeManager()` from MiscHelper
+- [x] Pass the server into RecipeModifier.convertRecipes
+- [x] Build (`./gradlew build`)
+
+## Summary of Changes
+
+- Removed the `currentServer` static field, its `SERVER_STARTING`/`SERVER_STOPPED` registrations, and `MiscHelper.getRecipeManager()`. No server instance is cached globally any more, so class-initialization order can no longer leave it null.
+- `RecipeModifier.convertRecipes` now takes the `MinecraftServer` to read recipes from.
+- `RecipeRegistration` passes the server of the player that `SYNC_DATA_PACK_CONTENTS` provides (`player.level().getServer()`) and no longer needs the null guard, since in Fabric API 0.161.1 that event is only fired from `PlayerList` with a real `ServerPlayer`.
+- Recipe conversion still runs on data pack sync/reload only, i.e. server-side, as before.
+
+Verified with `./gradlew build`. Not reproduced in-game: reproducing needs the first world load of a dev client, which was not exercised here.

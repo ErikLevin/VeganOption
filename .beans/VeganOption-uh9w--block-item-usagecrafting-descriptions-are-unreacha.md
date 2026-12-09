@@ -5,7 +5,8 @@ status: todo
 type: bug
 priority: low
 created_at: 2026-12-08T00:34:15Z
-updated_at: 2026-12-08T01:23:30Z
+updated_at: 2026-12-09T21:04:06Z
+parent: VeganOption-ywbp
 blocking:
   - VeganOption-vkms
 ---

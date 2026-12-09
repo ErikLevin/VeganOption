@@ -3,8 +3,10 @@
 title: Port deferred gameplay features lost in the Fabric migration
 status: todo
 type: feature
+priority: normal
 created_at: 2026-12-06T03:22:09Z
-updated_at: 2026-12-06T03:22:09Z
+updated_at: 2026-12-09T21:04:06Z
+parent: VeganOption-ywbp
 ---
 
 Small features that were dropped or approximated during the Fabric port (bean aj8k) and should be re-added:

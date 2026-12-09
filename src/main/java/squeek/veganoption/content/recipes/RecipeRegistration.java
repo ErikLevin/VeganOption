@@ -43,11 +43,9 @@ public class RecipeRegistration {
   public static void init() {
     // Convert vanilla (and other mods') crafting recipes to vegan alternatives whenever
     // data pack contents (recipes + tags) become available or are reloaded.
-    // SYNC_DATA_PACK_CONTENTS fires on both the server (when syncing) and the client
-    // (after receiving synced contents); the client no longer holds a RecipeManager in 26.2,
-    // so conversion runs on the server only (crafting results are server-authoritative).
-    ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((server, joined) -> {
-      if (server != null) Modifiers.recipes.convertRecipes();
-    });
+    // In 26.2 the recipe manager only exists on the server (crafting results are
+    // server-authoritative), so we take the server from the joining player rather than caching one.
+    ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(
+        (player, joined) -> Modifiers.recipes.convertRecipes(player.level().getServer()));
   }
 }

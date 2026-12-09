@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 import org.jetbrains.annotations.Nullable;
 import squeek.veganoption.ModInfo;
 import squeek.veganoption.VeganOption;
-import squeek.veganoption.helpers.MiscHelper;
 
 public class RecipeModifier {
   public Map<Supplier<Ingredient>, Supplier<Ingredient>> genericConversions = new HashMap<>();
@@ -55,11 +55,11 @@ public class RecipeModifier {
     excludedRecipeOutputs.add(outputToExclude);
   }
 
-  public void convertRecipes() {
+  public void convertRecipes(MinecraftServer server) {
     long millisecondsStart = System.currentTimeMillis();
     int recipesConverted = 0;
 
-    RecipeManager manager = MiscHelper.getRecipeManager();
+    RecipeManager manager = server.getRecipeManager();
     recipes = new ArrayList<>();
     for (RecipeHolder<?> holder : manager.getRecipes()) {
       Recipe<?> recipe = holder.value();
