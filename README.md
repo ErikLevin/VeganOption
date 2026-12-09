@@ -108,8 +108,7 @@ Development dependencies are handled with `mise` and pre-commit hooks with `hk`.
 #### Egg Replacers
 
 - Apple + Wooden Bowl crafted together creates ![](resources/assets/veganoption/textures/item/apple_sauce.png) Apple Sauce (Egg [as a baking agent] alternative)
-- Piston + Potato crafted together creates ![](resources/assets/veganoption/textures/item/potato_starch.png) Potato Starch (Egg [as a baking agent] alternative)
-- If a potato is crushed by a piston in the world, it will also create Potato Starch
+- Crushing a Potato with a Piston creates ![](resources/assets/veganoption/textures/item/potato_starch.png) Potato Starch (Egg [as a baking agent] alternative)
 
 > _References: [Egg Substitutions in Baking](http://chefinyou.com/egg-substitutes-cooking/), [Ener-G Egg Replacer](http://www.ener-g.com/egg-replacer.html)_
 
@@ -224,7 +223,7 @@ Development dependencies are handled with `mise` and pre-commit hooks with `hk`.
 
 #### Seitan
 
-- Piston + Wheat crafted together creates ![](resources/assets/veganoption/textures/item/wheat_flour.png) Wheat Flour (this can be done in the world by crushing wheat with a piston)
+- Crushing Wheat with a Piston creates ![](resources/assets/veganoption/textures/item/wheat_flour.png) Wheat Flour.
 - Water + Wheat Flour crafted together creates ![](resources/assets/veganoption/textures/item/wheat_dough.png) Wheat Dough
 - Water + Wheat Dough crafted together creates ![](resources/assets/veganoption/textures/item/seitan_raw_unwashed.png) Raw Seitan (Unwashed)
 - Raw Seitan (Unwashed) crafted together three more times with water creates ![](resources/assets/veganoption/textures/item/seitan_raw.png) Raw Seitan (this can be done in the world by dropping Raw Seitan (Unwashed) in a water block)
