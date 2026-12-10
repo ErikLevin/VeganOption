@@ -13,3 +13,13 @@ This mod adds a Basin block. From the en_us.json:
 
 What is the purpose of this item, why is it in this mod? Is it actually required for any of the "vegan" resources?
 If not I would consider removing it, to keep the mod focused.
+
+It was added to enable in-world crafting of liquids from crushing things with piston.
+Vegetable Oil is specifically mentioned.
+<https://github.com/squeek502/VeganOption/issues/3>
+<https://github.com/squeek502/VeganOption/issues/14>
+
+However, the readme only mentions that Potato Starch and Wheat Flour is created by piston-crushing in-world.
+
+TODO next: Test the Vegetable Oil recipe. It says to craft together with a pressure plate. Does it actually work, contrary to the "craft together with piston" recipes that didn't? (See bean ir0d).
+Actually: Test _all_ recipes according to the readme.
