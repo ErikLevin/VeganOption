@@ -141,9 +141,9 @@ public class BlockHelper {
   }
 
   /**
-   * Checks if all the blocks below match the predicate, and stops at dirt/farmland, then checks if
-   * all the blocks above match the predicate, and stops at leaves. Checks the PERSISTENT state
-   * value to determine this is indeed a true tree. <br>
+   * Checks if all the blocks below match the predicate, and stops at a block that can support
+   * vegetation, then checks if all the blocks above match the predicate, and stops at leaves.
+   * Checks the PERSISTENT state value to determine this is indeed a true tree. <br>
    * This assumes that the blockstate at the startingPos has already been confirmed to be a valid
    * log (not leaves).
    */
@@ -155,7 +155,7 @@ public class BlockHelper {
       mutablePos.setY(y);
       BlockState state = level.getBlockState(mutablePos);
       if (!logPredicate.test(state)) {
-        if (!state.is(BlockTags.DIRT) && !state.is(Blocks.FARMLAND)) return false;
+        if (!state.is(BlockTags.SUPPORTS_VEGETATION)) return false;
         else break;
       }
     }

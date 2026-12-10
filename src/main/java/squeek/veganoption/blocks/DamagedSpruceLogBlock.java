@@ -162,13 +162,25 @@ public class DamagedSpruceLogBlock extends Block {
       level.scheduleTick(
           pos,
           Resin.damagedSpruceLog.get(),
-          getTickDelayForHardening(level, pos, level.getRandom()));
+          alignTickParity(level, getTickDelayForHardening(level, pos, level.getRandom()), true));
   }
 
   private static void scheduleDroppingTick(Level level, BlockPos pos) {
     if (BlockHelper.isValidTree(level, pos, LOG_CHECK, Blocks.SPRUCE_LEAVES))
       level.scheduleTick(
-          pos, Resin.damagedSpruceLog.get(), getTickDelayForDropping(level.getRandom()));
+          pos,
+          Resin.damagedSpruceLog.get(),
+          alignTickParity(level, getTickDelayForDropping(level.getRandom()), false));
+  }
+
+  /**
+   * {@link #tick} picks between hardening and dropping from the parity of the game time it runs on,
+   * so the delay has to be nudged until the tick it produces lands on the parity the scheduled
+   * action needs. Without this, roughly half of all scheduled ticks take the wrong branch, do
+   * nothing, and never get rescheduled.
+   */
+  private static int alignTickParity(Level level, int delay, boolean even) {
+    return (level.getGameTime() + delay) % 2 == (even ? 0 : 1) ? delay : delay + 1;
   }
 
   /**
